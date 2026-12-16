@@ -1,0 +1,79 @@
+{
+  "counts": {
+    "total_accepted_rows": 2260701,
+    "total_rejected_rows": 27648741,
+    "overall_acceptance_rate": 0.07558486045978391,
+    "sampled_accepted_resolved": 250000,
+    "sampled_rejected": 250000
+  },
+  "distribution_shift": {
+    "amount": {
+      "accepted_mean": 14424.9873,
+      "accepted_median": 12000.0,
+      "rejected_mean": 13171.15665368,
+      "rejected_median": 10000.0,
+      "psi": 0.38920264847368546,
+      "ks_stat": 0.22629999999999997,
+      "rejected_missing_rate": 0.0
+    },
+    "dti": {
+      "accepted_mean": 18.214464013507186,
+      "accepted_median": 17.62,
+      "rejected_mean": 27.563045119999998,
+      "rejected_median": 19.97,
+      "psi": 0.6306972357355931,
+      "ks_stat": 0.24314000000000002,
+      "rejected_missing_rate": 0.0
+    },
+    "risk_score": {
+      "accepted_mean": 698.253436,
+      "accepted_median": 692.0,
+      "rejected_mean": 627.7942084197329,
+      "rejected_median": 637.0,
+      "psi": 1.9377065753415135,
+      "ks_stat": 0.66866,
+      "rejected_missing_rate": 0.668208
+    },
+    "emp_years": {
+      "accepted_mean": 5.605278,
+      "accepted_median": 6.0,
+      "rejected_mean": 1.068576,
+      "rejected_median": 0.5,
+      "psi": 3.7512704271134645,
+      "ks_stat": 0.72912,
+      "rejected_missing_rate": 0.0
+    }
+  },
+  "oot_accepted_eval": {
+    "n_test_accepted": 96617,
+    "observed_default_rate": 0.22152416241448192,
+    "naive": {
+      "auc": 0.644090422523298,
+      "brier": 0.1665140041800884,
+      "mean_pd_all": 0.1813262153195285,
+      "mean_pd_low_propensity": 0.17493789887054625,
+      "observed_dr_low_propensity": 0.21546103694504812
+    },
+    "ipw": {
+      "auc": 0.6415637022754831,
+      "brier": 0.16698781939412244,
+      "mean_pd_all": 0.18052685688030734,
+      "mean_pd_low_propensity": 0.170296186179643,
+      "observed_dr_low_propensity": 0.21546103694504812
+    },
+    "parceling_1_5x": {
+      "auc": 0.6445650442229086,
+      "brier": 0.16630480911098022,
+      "mean_pd_all": 0.18780056259885322,
+      "mean_pd_low_propensity": 0.19731982761308925,
+      "observed_dr_low_propensity": 0.21546103694504812
+    }
+  },
+  "oot_rejected_pd_shift": {
+    "n_test_rejected": 192806,
+    "naive_mean_pd": 0.2592010244164982,
+    "ipw_mean_pd": 0.24723399693976783,
+    "parceling_mean_pd": 0.3844931278312506
+  },
+  "honest_limitations": "Lending Club rejected loans have no observed repayment outcomes (Missing Not At Random). IPW assumes positivity and ignorability given observed features (amount, DTI, FICO/Risk_Score, emp_length), while parceling relies on an untestable stress multiplier (1.5x). Without external credit-bureau through-the-door performance, reject inference yields sensitivity bounds rather than exact ground-truth PD in low-propensity segments."
+}
