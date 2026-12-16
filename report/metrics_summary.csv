@@ -1,0 +1,4 @@
+policy,net_profit,ladder_profit,oracle_profit,score_ps03,score_decline_all,oracle_capture_pct,loss_rate_pct,approval_rate_pct,acceptance_rate_pct,default_rate_pct,total_disbursed,total_default_losses
+Policy 1: Ladder,-3590850.0,-3590850.0,2104900.0,0.0,63.04,-170.59,13.106,100.0,83.05,25.11,38133500.0,4997750.0
+Policy 2: Lagrangian (mu=0.0),961910.0,-3590850.0,2104900.0,79.93,63.04,45.7,0.938,84.05,70.49,1.69,24239900.0,227350.0
+Policy 3: LinUCB (Frozen),669800.0,-3590850.0,2104900.0,74.8,63.04,31.82,1.47,72.0,66.6,2.19,19798000.0,291000.0

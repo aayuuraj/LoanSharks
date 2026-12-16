@@ -1,0 +1,5 @@
+We built a modular PS-03 lending decision engine separating risk prediction (`risk_model.py`), offer optimization (`policies.py`), and bilingual English/Hindi explanation (`explainer.py`).
+
+Our production policy (`policy_lagrangian`) enforces RBI Digital Lending guardrails (never exceeding `request.amount`, declining written-off or zero-income accounts, and capping total monthly EMI at 40% of declared income) and maximizes a Lagrangian expected-margin objective using a calibrated monotonic risk model and normalized acceptance elasticity. We also implemented the Fixed Step-Up Ladder baseline and a pure-NumPy Disjoint LinUCB contextual bandit (`LinUCBPolicy`) trained strictly on a 3,000-borrower train split.
+
+On a held-out 2,000-borrower test split (`seed=99`), Policy 2 turns the baseline's -₹35.91L loss (13.11% loss rate) into +₹9.62L net profit at a 0.94% loss rate (score 79.9/100 vs decline-all floor 63.0), beating both Ladder and frozen LinUCB across all 5 stress regimes including a Clean Portfolio.

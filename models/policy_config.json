@@ -1,0 +1,7 @@
+{
+  "selected_policy": "lagrangian",
+  "mu": 0.0,
+  "emi_cap_ratio": 0.4,
+  "accept_k": 9.0,
+  "accept_r0": 0.62
+}
